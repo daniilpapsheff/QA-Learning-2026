@@ -1,0 +1,52 @@
+[
+  {
+    "class": "quantity: не число",
+    "expect": "BAD_QUANTITY",
+    "values": [
+      [500, "2"],
+      [500, 2.5]
+    ]
+  },
+  {
+    "class": "quantity: меньше 1",
+    "expect": "BAD_QUANTITY",
+    "values": [
+      [500, 0],
+      [500, -1]
+    ]
+  },
+  {
+    "class": "quantity: 1..10",
+    "expect": "ok",
+    "values": [
+      [500, 1],
+      [500, 2],
+      [500, 10]
+    ]
+  },
+  {
+    "class": "quantity: больше 10",
+    "expect": "BAD_QUANTITY",
+    "values": [
+      [500, 11],
+      [500, 100]
+    ]
+  },
+  {
+    "class": "price: отрицательная",
+    "expect": "BAD_PRICE",
+    "values": [
+      [-1, 1],
+      [-500, 2]
+    ]
+  },
+  { "class": "price: ноль", "expect": "ok", "values": [[0, 1]] },
+  {
+    "class": "price: положительная",
+    "expect": "ok",
+    "values": [
+      [1, 1],
+      [500, 2]
+    ]
+  }
+]
