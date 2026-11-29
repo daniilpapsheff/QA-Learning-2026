@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const { normalizePromo } = require("./promo.js");
+assert.strictEqual(normalizePromo("SAVE10"), "SAVE10");
+assert.strictEqual(normalizePromo("save10"), "SAVE10");
+assert.strictEqual(normalizePromo(" save10 "), "SAVE10");
+assert.strictEqual(normalizePromo("S"), "S", "минимум один символ");
+assert.throws(() => normalizePromo(""), /BAD_PROMO/);
+assert.throws(() => normalizePromo(" "), /BAD_PROMO/);
+assert.throws(() => normalizePromo(null), /BAD_PROMO/);
+assert.throws(() => normalizePromo(10), /BAD_PROMO/);
+console.log("PROMO: 8 проверок нормализации пройдено");

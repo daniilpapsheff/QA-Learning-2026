@@ -1,0 +1,27 @@
+[
+  {
+    "class": "age: нечисловой тип",
+    "expect": "BAD_AGE",
+    "values": ["2", "@^", " ", true, null]
+  },
+  {
+    "class": "age: дробное число",
+    "expect": "BAD_AGE",
+    "values": [17.9, 65.2]
+  },
+  {
+    "class": "age: в диапазоне",
+    "expect": "ok",
+    "values": [18, 19, 64, 65]
+  },
+  {
+    "class": "age: целое < 18",
+    "expect": "BAD_AGE",
+    "values": [17, -1]
+  },
+  {
+    "class": "age: целое > 65",
+    "expect": "BAD_AGE",
+    "values": [66]
+  }
+]

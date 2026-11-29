@@ -11,3 +11,25 @@ const assert = require("node:assert/strict");
 const { subtotal } = require("./cart.js");
 assert.throws(() => subtotal(500, 0), /BAD_QUANTITY/);
 console.log("BROKEN: проверка выполнена");
+
+Часть Б из М1-03 Классы эквивалентности и граничные значения
+`Для трёх строк, где проверяется ввод значения, замени эвристические формулировки на вычисленные: класс → уровень (М1-02) → фаза (М1-01) → значения. Покажи в answers.md, сколько значений было и сколько стало, и почему сокращение не потеряло покрытие. Закоммить и отправь на GitHub`
+Ввод правильного промокода через пробел класс: невалидный уровень: юнит фаза: дизайн значение: "SAVE 10 "
+Ввод символов в поле промокода класс: невалидный уровень: юнит фаза: дизайн значение: "$#&$"
+Ввод существующего промокода класс: валидный уровень: юнит фаза: дизайн значение: "SAVE10"
+
+переделаная часть Б
+Три значения валидны так как normalizePromo проверяет только тип string и непустую длину строки после методов .trim().toUpperCase(). Строки "SAVE10", "SAVE 10 " и "$#&$" не вызывали ошибки.
+Было 3 значения которые ошибочно считались разными классами (2 невалидных и 1 валидное) по итогу все 3 пренадлежат одному валидному классу и их можно свести к одному проврочному
+
+const assert = require("node:assert/strict");
+const { subtotal } = require("./cart.js");
+for(let quantity = 1; quantity <= 10; quantity++){
+assert.strictEqual(subtotal(500, quantity), 500 * quantity)
+}
+assert.throws(() => subtotal(500, 11), /BAD_QUANTITY/);
+assert.throws(() => subtotal(500, "5"), /BAD_QUANTITY/);
+assert.throws(() => subtotal(500, 1.5), /BAD_QUANTITY/);
+assert.throws(() => subtotal(500, 0), /BAD_QUANTITY/);
+assert.throws(() => subtotal(500, -10), /BAD_QUANTITY/);
+console.log("OK");
