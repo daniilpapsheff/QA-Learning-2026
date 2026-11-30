@@ -1,0 +1,6 @@
+[
+  { "member": false, "promo": false, "mobile": false, "expected": 0 },
+  { "member": false, "promo": true, "mobile": true, "expected": 10 },
+  { "member": true, "promo": false, "mobile": true, "expected": 10 },
+  { "member": true, "promo": true, "mobile": false, "expected": 10 }
+]
