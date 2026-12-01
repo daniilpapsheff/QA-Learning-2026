@@ -1,0 +1,6 @@
+[
+  { "id": "R1", "member": false, "promo": false, "expected": 0 },
+  { "id": "R2", "member": false, "promo": true, "expected": 10 },
+  { "id": "R3", "member": true, "promo": false, "expected": 10 },
+  { "id": "R4", "member": true, "promo": true, "expected": 10 }
+]
