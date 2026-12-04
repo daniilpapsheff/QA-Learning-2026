@@ -1,0 +1,39 @@
+{
+  "requirements": ["R-QTY", "R-DISCOUNT", "R-ORDERED"],
+  "cases": [
+    {
+      "id": "TC-Q1",
+      "title": "Количество 1 даёт сумму 500",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500"],
+      "steps": ["Передать число 1 в расчёт"],
+      "kind": "qty",
+      "input": { "quantity": 1 },
+      "expected": { "total": 500 }
+    },
+    {
+      "id": "TC-REPEAT",
+      "title": "Два APPLY сохраняют итог 900",
+      "requirements": ["R-DISCOUNT"],
+      "preconditions": ["READY, сумма 1000"],
+      "steps": ["Выполнить APPLY", "Повторить APPLY"],
+      "kind": "apply",
+      "input": { "status": "READY", "total": 1000, "times": 2 },
+      "expected": { "status": "DISCOUNTED", "total": 900 }
+    },
+    {
+      "id": "TC-ORDERED",
+      "title": "Запрет APPLY сохраняет ORDERED/900",
+      "requirements": ["R-ORDERED"],
+      "preconditions": ["ORDERED, сумма 900"],
+      "steps": ["Выполнить APPLY"],
+      "kind": "apply",
+      "input": { "status": "ORDERED", "total": 900, "times": 1 },
+      "expected": {
+        "error": "INVALID_TRANSITION",
+        "status": "ORDERED",
+        "total": 900
+      }
+    }
+  ]
+}
