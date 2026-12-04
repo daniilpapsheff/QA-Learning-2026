@@ -1,0 +1,31 @@
+{
+  "runId": "RUN-TRAIN-01",
+  "model": "training-v1",
+  "node": "v24.19.0",
+  "results": [
+    {
+      "caseId": "TC-Q1",
+      "status": "Fail",
+      "actual": {
+        "total": 500
+      }
+    },
+    {
+      "caseId": "TC-REPEAT",
+      "status": "Pass",
+      "actual": {
+        "status": "DISCOUNTED",
+        "total": 900
+      }
+    },
+    {
+      "caseId": "TC-ORDERED",
+      "status": "Pass",
+      "actual": {
+        "error": "INVALID_TRANSITION",
+        "status": "ORDERED",
+        "total": 900
+      }
+    }
+  ]
+}
