@@ -5,7 +5,7 @@
   "results": [
     {
       "caseId": "TC-Q1",
-      "status": "Fail",
+      "status": "Pass",
       "actual": {
         "total": 500
       }

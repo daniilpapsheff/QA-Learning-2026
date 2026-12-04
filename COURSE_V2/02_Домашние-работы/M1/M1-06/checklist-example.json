@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CL-QTY",
+    "criterion": "Число 1 даёт итог 500 при цене 500",
+    "requirement": "R-QTY",
+    "caseId": "TC-Q1"
+  },
+  {
+    "id": "CL-REPEAT",
+    "criterion": "Два APPLY из READY/1000 оставляют DISCOUNTED/900",
+    "requirement": "R-DISCOUNT",
+    "caseId": "TC-REPEAT"
+  },
+  {
+    "id": "CL-ORDERED",
+    "criterion": "Запрет APPLY сохраняет ORDERED/900",
+    "requirement": "R-ORDERED",
+    "caseId": "TC-ORDERED"
+  }
+]
