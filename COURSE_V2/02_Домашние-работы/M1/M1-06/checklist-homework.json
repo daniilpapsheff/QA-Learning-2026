@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CL-LOW",
+    "criterion": "Нижняя граница quantity=1 при цене 500 возвращает итог 500",
+    "requirement": "R-QTY",
+    "caseId": "TC-Q1"
+  },
+  {
+    "id": "CL-HIGH",
+    "criterion": "Верхняя граница quantity=10 при цене 500 возвращает итог 5000",
+    "requirement": "R-QTY",
+    "caseId": "TC-Q10"
+  },
+  {
+    "id": "CL-TYPE-STR",
+    "criterion": "Строковое значение quantity=\"1\" отвергается с BAD_QUANTITY без приведения типов",
+    "requirement": "R-QTY",
+    "caseId": "TC-Q-STR-1"
+  },
+  {
+    "id": "CL-REPEAT",
+    "criterion": "Повторный APPLY из READY/1000 оставляет состояние DISCOUNTED и сумму 900",
+    "requirement": "R-DISCOUNT",
+    "caseId": "TC-APPLY-TWICE"
+  },
+  {
+    "id": "CL-ORDERED-DENY",
+    "criterion": "APPLY из ORDERED/900 отвергается с INVALID_TRANSITION и сохраняет status=ORDERED, total=900",
+    "requirement": "R-ORDERED",
+    "caseId": "TC-ORDERED-APPLY"
+  }
+]

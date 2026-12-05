@@ -1,0 +1,96 @@
+{
+  "runId": "RUN-TRAIN-01",
+  "model": "training-v1",
+  "node": "v24.19.0",
+  "results": [
+    {
+      "caseId": "TC-Q0",
+      "status": "Pass",
+      "actual": {
+        "error": "BAD_QUANTITY"
+      }
+    },
+    {
+      "caseId": "TC-Q1",
+      "status": "Pass",
+      "actual": {
+        "total": 500
+      }
+    },
+    {
+      "caseId": "TC-Q2",
+      "status": "Pass",
+      "actual": {
+        "total": 1000
+      }
+    },
+    {
+      "caseId": "TC-Q9",
+      "status": "Pass",
+      "actual": {
+        "total": 4500
+      }
+    },
+    {
+      "caseId": "TC-Q10",
+      "status": "Pass",
+      "actual": {
+        "total": 5000
+      }
+    },
+    {
+      "caseId": "TC-Q11",
+      "status": "Pass",
+      "actual": {
+        "error": "BAD_QUANTITY"
+      }
+    },
+    {
+      "caseId": "TC-Q-STR-1",
+      "status": "Pass",
+      "actual": {
+        "error": "BAD_QUANTITY"
+      }
+    },
+    {
+      "caseId": "TC-Q-FLOAT-1-5",
+      "status": "Pass",
+      "actual": {
+        "error": "BAD_QUANTITY"
+      }
+    },
+    {
+      "caseId": "TC-APPLY-ONCE",
+      "status": "Pass",
+      "actual": {
+        "status": "DISCOUNTED",
+        "total": 900
+      }
+    },
+    {
+      "caseId": "TC-APPLY-TWICE",
+      "status": "Pass",
+      "actual": {
+        "status": "DISCOUNTED",
+        "total": 900
+      }
+    },
+    {
+      "caseId": "TC-DISCOUNTED-APPLY",
+      "status": "Pass",
+      "actual": {
+        "status": "DISCOUNTED",
+        "total": 900
+      }
+    },
+    {
+      "caseId": "TC-ORDERED-APPLY",
+      "status": "Pass",
+      "actual": {
+        "error": "INVALID_TRANSITION",
+        "status": "ORDERED",
+        "total": 900
+      }
+    }
+  ]
+}

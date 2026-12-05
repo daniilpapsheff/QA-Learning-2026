@@ -1,0 +1,131 @@
+{
+  "requirements": ["R-QTY", "R-DISCOUNT", "R-ORDERED"],
+  "cases": [
+    {
+      "id": "TC-Q0",
+      "title": "Количество 0 отвергается как BAD_QUANTITY",
+      "requirements": ["R-QTY"],
+      "preconditions": [
+        "Цена единицы 500, допустимый диапазон 1..10 без приведения типов"
+      ],
+      "steps": ["Передать целое число 0 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 0 },
+      "expected": { "error": "BAD_QUANTITY" }
+    },
+    {
+      "id": "TC-Q1",
+      "title": "Нижняя граница 1 даёт сумму 500",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допустимый диапазон 1..10"],
+      "steps": ["Передать целое число 1 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 1 },
+      "expected": { "total": 500 }
+    },
+    {
+      "id": "TC-Q2",
+      "title": "Сосед нижней границы 2 даёт сумму 1000",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допустимый диапазон 1..10"],
+      "steps": ["Передать целое число 2 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 2 },
+      "expected": { "total": 1000 }
+    },
+    {
+      "id": "TC-Q9",
+      "title": "Сосед верхней границы 9 даёт сумму 4500",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допустимый диапазон 1..10"],
+      "steps": ["Передать целое число 9 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 9 },
+      "expected": { "total": 4500 }
+    },
+    {
+      "id": "TC-Q10",
+      "title": "Верхняя граница 10 даёт сумму 5000",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допустимый диапазон 1..10"],
+      "steps": ["Передать целое число 10 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 10 },
+      "expected": { "total": 5000 }
+    },
+    {
+      "id": "TC-Q11",
+      "title": "Количество 11 выше предела отвергается как BAD_QUANTITY",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допустимый диапазон 1..10"],
+      "steps": ["Передать целое число 11 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 11 },
+      "expected": { "error": "BAD_QUANTITY" }
+    },
+    {
+      "id": "TC-Q-STR-1",
+      "title": "Строка \"1\" отвергается без приведения типов",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, приведение типов запрещено"],
+      "steps": ["Передать строку \"1\" в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": "1" },
+      "expected": { "error": "BAD_QUANTITY" }
+    },
+    {
+      "id": "TC-Q-FLOAT-1-5",
+      "title": "Дробное число 1.5 отвергается как BAD_QUANTITY",
+      "requirements": ["R-QTY"],
+      "preconditions": ["Цена единицы 500, допускаются только целые числа"],
+      "steps": ["Передать число 1.5 в расчёт количества"],
+      "kind": "qty",
+      "input": { "quantity": 1.5 },
+      "expected": { "error": "BAD_QUANTITY" }
+    },
+    {
+      "id": "TC-APPLY-ONCE",
+      "title": "Один APPLY из READY/1000 переводит в DISCOUNTED/900",
+      "requirements": ["R-DISCOUNT"],
+      "preconditions": ["Корзина в состоянии READY с суммой 1000"],
+      "steps": ["Выполнить событие APPLY один раз"],
+      "kind": "apply",
+      "input": { "status": "READY", "total": 1000, "times": 1 },
+      "expected": { "status": "DISCOUNTED", "total": 900 }
+    },
+    {
+      "id": "TC-APPLY-TWICE",
+      "title": "Два APPLY из READY/1000 сохраняют DISCOUNTED/900",
+      "requirements": ["R-DISCOUNT"],
+      "preconditions": ["Корзина в состоянии READY с суммой 1000"],
+      "steps": ["Выполнить событие APPLY", "Повторить событие APPLY"],
+      "kind": "apply",
+      "input": { "status": "READY", "total": 1000, "times": 2 },
+      "expected": { "status": "DISCOUNTED", "total": 900 }
+    },
+    {
+      "id": "TC-DISCOUNTED-APPLY",
+      "title": "APPLY из DISCOUNTED/900 сохраняет DISCOUNTED/900",
+      "requirements": ["R-DISCOUNT"],
+      "preconditions": ["Корзина уже в состоянии DISCOUNTED с суммой 900"],
+      "steps": ["Выполнить событие APPLY из состояния DISCOUNTED"],
+      "kind": "apply",
+      "input": { "status": "DISCOUNTED", "total": 900, "times": 1 },
+      "expected": { "status": "DISCOUNTED", "total": 900 }
+    },
+    {
+      "id": "TC-ORDERED-APPLY",
+      "title": "Запрет APPLY для ORDERED/900 возвращает INVALID_TRANSITION и сохраняет данные",
+      "requirements": ["R-ORDERED"],
+      "preconditions": ["Корзина в состоянии ORDERED с суммой 900"],
+      "steps": ["Попытаться выполнить событие APPLY на оформленном заказе"],
+      "kind": "apply",
+      "input": { "status": "ORDERED", "total": 900, "times": 1 },
+      "expected": {
+        "error": "INVALID_TRANSITION",
+        "status": "ORDERED",
+        "total": 900
+      }
+    }
+  ]
+}
