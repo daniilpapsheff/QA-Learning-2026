@@ -1,0 +1,13 @@
+const assert = require("node:assert/strict");
+const lowerLimit = 1;
+const upperLimit = 10;
+const price = 500;
+const atLower = lowerLimit;
+const atUpper = upperLimit;
+const lowerTotal = atLower * price;
+const upperTotal = atUpper * price;
+assert.strictEqual(atLower, 1);
+assert.strictEqual(atUpper, 10);
+assert.strictEqual(lowerTotal, 500);
+assert.strictEqual(upperTotal, 5000);
+console.log("BOUNDARY-VALUES: нижняя сумма 500; верхняя сумма 5000");
