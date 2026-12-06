@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const price = 100;
+let quantity = 2;
+const initialTotal = price * quantity;
+assert.strictEqual(initialTotal, 200, "неверный подсчет initialTotal");
+quantity = 5;
+const updatedTotal = price * quantity;
+assert.strictEqual(updatedTotal, 500, "неверный подсчет updatedTotal");
+assert.strictEqual(initialTotal, 200);
+assert.strictEqual(quantity, 5);
+console.log("HOME-VALUES: " + initialTotal + " -> " + updatedTotal);
