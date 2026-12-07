@@ -1,0 +1,17 @@
+const assert = require("node:assert/strict");
+const rawQuantity = "3";
+const prise = 100;
+const expectedTotal = 300;
+const quantity = Number(rawQuantity);
+const actualTotal = prise * quantity;
+assert.strictEqual(typeof rawQuantity, "string");
+assert.strictEqual(typeof actualTotal, "number");
+assert.strictEqual(quantity, 3);
+assert.strictEqual(actualTotal, expectedTotal);
+assert.strictEqual(rawQuantity, "3");
+const blankInput = " ";
+assert.strictEqual(blankInput.trim(), "");
+assert.strictEqual(Number(blankInput), 0);
+assert.strictEqual(Boolean("false"), true);
+assert.strictEqual(Boolean(false), false);
+console.log("HOME-TYPES: строка 3 -> число 3; сумма 300");

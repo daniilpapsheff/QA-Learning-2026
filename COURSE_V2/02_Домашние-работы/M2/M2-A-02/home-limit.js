@@ -1,0 +1,10 @@
+const assert = require("node:assert/strict");
+const equirementId = " R-LIMIT";
+const caseId = "TC-L-TYPE";
+const rawQuantity = "2";
+const expectedResponse = "BAD_QUANTITY";
+const observedRessponse = 200;
+assert.strictEqual(typeof rawQuantity, "string");
+assert.strictEqual(Number.isInteger(rawQuantity), false);
+assert.strictEqual(observedRessponse === expectedResponse, false);
+console.log("HOME-LIMIT: TC-L-TYPE -> R-LIMIT; заданное наблюдение Fail.");
