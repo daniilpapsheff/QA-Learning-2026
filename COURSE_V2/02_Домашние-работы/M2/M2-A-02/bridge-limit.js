@@ -1,0 +1,15 @@
+const assert = require("node:assert/strict");
+const requirementId = "R-LIMIT";
+const caseId = "TC-L-TYPE";
+const rawQuantity = "2";
+const price = 100;
+const misleadingTotal = rawQuantity * price;
+const expectedResponse = "BAD_QUANTITY";
+assert.strictEqual(requirementId, "R-LIMIT");
+assert.strictEqual(caseId, "TC-L-TYPE");
+assert.strictEqual(typeof rawQuantity, "string");
+assert.strictEqual(Number.isInteger(rawQuantity), false);
+assert.strictEqual(misleadingTotal, 200);
+assert.strictEqual(expectedResponse, "BAD_QUANTITY");
+console.log("BRIDGE-LIMIT: сумма 200 не доказывает допустимость строки 2");
+console.log("TC-L-TYPE -> R-LIMIT: ожидается BAD_QUANTITY");

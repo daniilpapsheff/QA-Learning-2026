@@ -1,0 +1,26 @@
+const assert = require("node:assert/strict");
+const price = 100;
+const rawQuantity = "2";
+const quantity = 2;
+const enabled = false;
+const copiedQuantity = quantity;
+assert.strictEqual(typeof rawQuantity, "string");
+assert.strictEqual(typeof quantity, "number");
+assert.strictEqual(typeof enabled, "boolean");
+assert.strictEqual(rawQuantity === quantity, false);
+assert.strictEqual(rawQuantity == quantity, true);
+// Плюс соединяет текст; умножение приводит строку к числу.
+assert.strictEqual(rawQuantity + 1, "21");
+assert.strictEqual(quantity + 1, 3);
+assert.strictEqual(rawQuantity * price, 200);
+assert.strictEqual(copiedQuantity, 2);
+const largeInteger = 2n;
+const firstId = Symbol("id");
+const secondId = Symbol("id");
+assert.strictEqual(typeof largeInteger, "bigint");
+assert.strictEqual(largeInteger + 1n, 3n);
+assert.strictEqual(typeof firstId, "symbol");
+assert.strictEqual(firstId === secondId, false);
+console.log("TYPES: строка + 1 = 21; число + 1 = 3");
+console.log("TYPES: строка * 100 = 200, но тип входа string");
+console.log("PRIMITIVES: bigint и symbol различены");

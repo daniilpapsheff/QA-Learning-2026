@@ -1,0 +1,12 @@
+const assert = require("node:assert/strict");
+let quantity = 2;
+const savedQuantity = quantity;
+quantity = "5";
+assert.strictEqual(savedQuantity, 2);
+assert.strictEqual(typeof savedQuantity, "number");
+assert.strictEqual(typeof quantity, "string");
+assert.strictEqual(quantity + 1, "51");
+const convertedQuantity = Number(quantity);
+assert.strictEqual(convertedQuantity + 1, 6);
+assert.strictEqual(quantity, "5");
+console.log("BRIDGE-VALUES: сохранено число 2; новое значение строка 5");
