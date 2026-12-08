@@ -1,0 +1,12 @@
+import assert = require("node:assert/strict");
+const requirementId: "R-LIMIT" = "R-LIMIT";
+const caseId: "TC-L-TYPE" = "TC-L-TYPE";
+const rawQuantity: string = "2";
+const expectedResponse: "BAD_QUANTITY" = "BAD_QUANTITY";
+const observedResponse: number = 200;
+assert.strictEqual(requirementId, "R-LIMIT");
+assert.strictEqual(caseId, "TC-L-TYPE");
+assert.strictEqual(typeof rawQuantity, "string");
+assert.strictEqual(Number.isInteger(rawQuantity), false);
+assert.notStrictEqual(observedResponse, expectedResponse);
+console.log("CASE-TS: TC-L-TYPE -> R-LIMIT; заданный факт Fail");

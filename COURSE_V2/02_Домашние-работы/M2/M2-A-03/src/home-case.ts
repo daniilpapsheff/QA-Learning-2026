@@ -1,0 +1,16 @@
+import assert = require("node:assert/strict");
+const requirementId: "R-LIMIT" = "R-LIMIT";
+const caseId: "TC-L5" = "TC-L5";
+const quantity = 5;
+const price = 100;
+const expectedTotal = 500;
+const observedTotal = 400;
+assert.strictEqual(requirementId, "R-LIMIT");
+assert.strictEqual(caseId, "TC-L5");
+assert.strictEqual(Number.isInteger(quantity), true);
+assert.strictEqual(quantity, 5);
+assert.strictEqual(price * quantity, 500);
+assert.strictEqual(expectedTotal, 500);
+assert.strictEqual(observedTotal, 400);
+assert.notStrictEqual(observedTotal, expectedTotal);
+console.log("HOME-CASE-TS: тип number; заданное наблюдение Fail");

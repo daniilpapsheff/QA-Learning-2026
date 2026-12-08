@@ -1,0 +1,12 @@
+import assert = require("node:assert/strict");
+const requirementId: "R-LIMIT" = "R-LIMIT";
+const price = 100;
+let quantity = 2;
+const initialTotal = price * quantity;
+quantity = 5;
+const updatedTotal: number = price * quantity;
+assert.strictEqual(requirementId, "R-LIMIT");
+assert.strictEqual(initialTotal, 200);
+assert.strictEqual(updatedTotal, 500);
+assert.strictEqual(typeof quantity, "number");
+console.log("INFERENCE: количество number; суммы 200 -> 500");
