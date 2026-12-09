@@ -1,0 +1,10 @@
+import assert = require("node:assert/strict");
+const actual = { total: 200 };
+const badExpected = actual;
+const independentExpected = { total: 200 };
+actual.total = 300;
+assert.strictEqual(badExpected.total, 300);
+assert.strictEqual(independentExpected.total, 200);
+assert.notDeepStrictEqual(actual, independentExpected);
+console.log("EXPECTED: общая ссылка изменила ошибочное ожидание");
+console.log("EXPECTED: независимое ожидание сохранило 200");
