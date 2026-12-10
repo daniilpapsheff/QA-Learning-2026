@@ -39,6 +39,7 @@
 - [x] М2-А-02 Примитивы, приведение типов, null и undefined
 - [x] М2-А-03 TypeScript: вывод, union, strict, tsconfig
 - [x] М2-А-04 Объекты и ссылки: shallow, deep, structuredClone
+- [x] М2-А-05 Функции, callback и this
 
 ## Автор
 
