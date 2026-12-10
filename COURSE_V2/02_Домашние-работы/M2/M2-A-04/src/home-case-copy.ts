@@ -21,4 +21,4 @@ assert.deepStrictEqual(template, {
   total: 200,
   details: { quantity: 2 },
 });
-console.log("HOME-CASE-COPY: TC-Q3 -> R-LIMIT. шаблон не изменён");
+console.log("HOME-CASE-COPY: TC-Q3 -> R-LIMIT; шаблон не изменён");
