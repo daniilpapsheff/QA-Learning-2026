@@ -1,0 +1,22 @@
+import * as assert from "node:assert/strict";
+const source: number[] = [3, 20, 100];
+const wrong = source.slice().sort();
+assert.deepEqual(wrong, [100, 20, 3]);
+assert.deepEqual(source, [3, 20, 100]);
+const working: number[] = [100, 3, 20];
+const same = working.sort((a, b) => a - b);
+assert.strictEqual(same, working); // sort возвращает тот же массив
+assert.deepEqual(working, [3, 20, 100]);
+const template: number[] = [100, 3, 20];
+const copy = template.slice().sort((a, b) => a - b);
+const modernCopy = template.toSorted((a, b) => a - b);
+const descending = template.toSorted((a, b) => b - a);
+assert.deepEqual(copy, [3, 20, 100]);
+assert.deepEqual(modernCopy, [3, 20, 100]);
+assert.deepEqual(descending, [100, 20, 3]);
+assert.deepEqual(template, [100, 3, 20]);
+assert.notStrictEqual(copy, template);
+assert.notStrictEqual(modernCopy, template);
+console.log("SORT: default=[100,20,3]");
+console.log("SORT: copy=[3,20,100]; source=[100,3,20]");
+console.log("SORT: OK");
