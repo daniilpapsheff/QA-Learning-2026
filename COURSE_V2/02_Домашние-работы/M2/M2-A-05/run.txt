@@ -1,0 +1,73 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261211002233
+Имя пользователя: DESKTOP-M5G2FOD\lfyz
+Запуск от имени пользователя: DESKTOP-M5G2FOD\lfyz
+Имя конфигурации: 
+Компьютер: DESKTOP-M5G2FOD (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\lfyz\AppData\Local\Programs\Microsoft VS Code\8a14f0cc1b\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+ИД процесса: 105328
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл .\run.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>node --version
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>npx --no-install tsc --version
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>if ($LASTEXITCODE -ne 0) { throw "Нет tsc" }
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>npm run check
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>if ($LASTEXITCODE -ne 0) { throw "Ошибка типов обычного проекта" }
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>npm run build
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>if ($LASTEXITCODE -ne 0) { throw "Build упал; dist не запускаем" }
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>foreach ($name in "functions", "callback", "map-callback", "this-method", "prepare-copy", "case-function", "home-functions", "home-prepare", "home-return-fixed") {
+  node "dist/$name.js"
+  if ($LASTEXITCODE -ne 0) { throw "Не прошёл файл $name" }
+}
+
+
+
+
+
+
+
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>node dist/missing-return.js
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>if ($LASTEXITCODE -eq 0) { throw "Отсутствие результата не обнаружено" }
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>"RETURN: ожидаемый отказ записан"
+RETURN: ожидаемый отказ записан
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>npx --no-install tsc -p tsconfig.errors.json
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>if ($LASTEXITCODE -eq 0) { throw "Ошибки компилятора не обнаружены" }
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>"TS-ERRORS: ожидаемая диагностика записана"
+TS-ERRORS: ожидаемая диагностика записана
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5clfyz\x5cQA-Learning-2026\x5cCOURSE_V2\x5c02_Домашние-работы\x5cM2\x5cM2-A-05PS C:\Users\lfyz\QA-Learning-2026\COURSE_V2\02_Домашние-работы\M2\M2-A-05> ]633;B
+PS>Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261211002240
+**********************
