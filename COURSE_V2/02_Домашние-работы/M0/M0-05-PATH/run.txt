@@ -1,0 +1,26 @@
+﻿M0-05 PATH run
+5.1.26100.9818
+v24.19.0
+FILE: env-demo.ps1
+NODE-ENV: mode=study; retries=3; type=string
+POWERSHELL-ENV: OK
+ENV-RESTORE: OK
+FILE: path-demo.ps1
+DISCOVERY-BEFORE: missing
+DIRECT-PATH: OK
+DISCOVERY-AFTER: found
+PATH-RESTORE: OK
+FILE: node-diagnostic.ps1
+NODE-DISCOVERY: found
+NODE-DIRECT: OK
+NODE-NAME-MATCH: OK
+FILE: bridge-node.ps1
+BRIDGE-M0-04: Node reads study
+BRIDGE-NODE-RESTORE: OK
+FILE: bridge-files.ps1
+BRIDGE-M0-01-M0-03: directory and file verified
+BRIDGE-DIRECT-INVOKE: OK
+FILE: home-config.ps1
+HOME-CONFIG: mode=homework; retries=2
+POWERSHELL-ENV: OK
+HOME-RESTORE: OK
