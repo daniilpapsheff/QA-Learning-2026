@@ -1,0 +1,18 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { makeLab } = require("./lab-kit.js");
+const lab = makeLab("tracked");
+lab.write(".env", "QA_COURSE_MODE=study\n");
+lab.git(["add", "--", ".env"]);
+lab.copyRule(".gitignore");
+assert.equal(lab.git(["ls-files", "--", ".env"]).text.trim(), ".env");
+assert.equal(lab.git(["check-ignore", "-q", ".env"], [1]).code, 1);
+assert.equal(lab.git(["check-ignore", "--no-index", "-q", ".env"]).code, 0);
+console.log("TRACKED-BEFORE: yes despite ignore rule");
+lab.git(["rm", "--cached", "--", ".env"]);
+assert.equal(lab.git(["ls-files", "--", ".env"]).text, "");
+assert.equal(fs.existsSync(path.join(lab.dir, ".env")), true);
+assert.equal(lab.git(["check-ignore", "-q", ".env"]).code, 0);
+console.log("TRACKED-AFTER: no");
+console.log("WORKING-FILE: preserved");

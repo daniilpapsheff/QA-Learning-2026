@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const text = fs.readFileSync(path.join(__dirname, "style-sample.js"), "utf8");
+assert.equal(text.charCodeAt(0) === 0xfeff, false, "Unexpected UTF-8 BOM");
+assert.equal(text.includes("\r"), false, "Expected LF, found CR");
+assert.equal(text.includes("\t"), false, "Expected spaces, found a tab");
+assert.equal(text.endsWith("\n"), true, "Missing final newline");
+assert.equal(/[ \t]+$/m.test(text), false, "Trailing whitespace");
+assert.equal(text, 'if (true) {\n  console.log("style");\n}\n');
+console.log("STYLE: UTF-8 without BOM; LF; two spaces; final newline");

@@ -1,0 +1,18 @@
+﻿M0-08 config run
+5.1.26100.9818
+v24.19.0
+git version 2.55.0.windows.5
+FILE: ignore-demo.js
+IGNORE: generated files excluded
+EXCEPTIONS: example and keep.log included
+SOURCE-AND-LOCK: tracked
+FILE: tracked-demo.js
+TRACKED-BEFORE: yes despite ignore rule
+TRACKED-AFTER: no
+WORKING-FILE: preserved
+FILE: eol-demo.js
+WORKTREE: CRLF
+INDEX: LF
+BINARY: unchanged
+FILE: bridge-files.js
+PROCESS-RESTORE: OK
