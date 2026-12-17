@@ -1,0 +1,30 @@
+﻿M1-09 tracker LOCAL run
+5.1.26100.9818
+v24.19.0
+FILE: jira-flow.js
+BUG: QA-17; complete training report
+WORKFLOW: premature closure rejected; reopen supported
+RETEST: C102 Passed on 1.3.1; bug Done
+FILE: testrail-run.js
+R15: 4 selected; Passed=1 Failed=1 Blocked=1 Untested=1
+REPORT: 50% among Passed+Failed; 25% of all selected passed
+HISTORY: R15 Failed preserved; R16 Passed on 1.3.1
+FILE: trace-check.js
+COVERAGE: REQ-01..REQ-03 each have a case
+TRACE: REQ-02 -> C102 -> R15/RES-2 -> QA-17
+NEGATIVE-CHECK: missing defect reference rejected
+FILE: bridge-report.js
+BRIDGE-M1-07-M1-08: report content preserved
+TRACKER: stable key, workflow and run reference added
+FILE: bridge-evidence.js
+BRIDGE-M0-03-M0-08: fictional note saved with LF
+EVIDENCE: sanitized text checked; no attachment uploaded
+FILE: home-check.js
+HOME-TRACE: C102 -> R15/RES-2 -> QA-17
+HOME-STATUS: C103 Blocked; C104 Untested
+HOME-RETEST: 1.3.1 Passed; initial failure preserved
+FILE: fix-review.js
+FIX: original Failed and Blocked preserved
+FIX: separate retest on 1.3.1; C104 still untested
+RELEASE: not assessed by this training check
+ALL-CHECKS: OK

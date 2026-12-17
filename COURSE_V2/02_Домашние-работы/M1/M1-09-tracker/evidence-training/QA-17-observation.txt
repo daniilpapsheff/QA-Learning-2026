@@ -1,0 +1,6 @@
+FICTIONAL TRAINING OBSERVATION; NOT LIVE SERVICE EVIDENCE
+Build: 1.3.0
+Environment: training-staging
+Expected: Error is shown; no session is created
+Actual: Profile opens and a session is created
+No passwords, tokens or personal data included
