@@ -1,0 +1,61 @@
+﻿M1-10 requirements LOCAL run
+5.1.26100.9818
+v24.19.0
+FILE: story-review.js
+ISSUE: STORY_VAGUE_TERM; US-12; ╨▒╤Л╤Б╤В╤А╨╛
+ISSUE: AC_NOT_TESTABLE; AC-3
+ISSUE: AC_NOT_TESTABLE; AC-4
+ISSUE: OPEN_BLOCKER; Q-02
+ISSUE: OPEN_BLOCKER; Q-03
+ISSUE: OPEN_BLOCKER; Q-04
+ISSUE: OPEN_BLOCKER; Q-05
+ISSUE: OPEN_BLOCKER; Q-06
+SUMMARY: issues=8; open-blockers=5; pending-ac=2
+READY-FOR-TEST: no
+FILE: question-plan.js
+QUESTIONS: 8; OPEN: 7;
+BLOCKING-OPEN: 5
+BY-OWNER: product=5;
+product+security=1;
+security=2
+NEXT: Q-02 тАФ ╨Я╤П╤В╨░╤П ╨╜╨╡╤Г╨┤╨░╤З╨╜╨░╤П ╨┐╨╛╨┐╤Л╤В╨║╨░ ╤Г╨╢╨╡ ╨▒╨╗╨╛╨║╨╕╤А╤Г╨╡╤В╤Б╤П ╨╕╨╗╨╕ ╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨║╨░ ╨╜╨░╤З╨╕╨╜╨░╨╡╤В╤Б╤П ╤Б ╤И╨╡╤Б╤В╨╛╨╣?
+INVALID: none
+READY-FOR-TEST: no
+NEGATIVE-CHECK: unsourced answer and topic-without-question rejected
+FILE: acceptance-check.js
+AC-1: Covered; cases=TC-01; waits=-
+AC-2: Covered; cases=TC-02; waits=-
+AC-3: Pending; cases=-; waits=Q-02, Q-03, Q-04
+AC-4: Pending; cases=-; waits=Q-04, Q-06
+COVERAGE: covered=2; pending=2; gaps=0
+ORPHANS: none
+NEGATIVE-CHECK: missing case makes a gap; orphan case rejected
+FILE: bridge-boundaries.js
+0: on-fifth=no; after-
+fifth=no
+1: on-fifth=no; after-
+fifth=no
+4: on-fifth=no; after-
+fifth=no
+5: on-fifth=yes; after-
+fifth=no
+6: on-fifth=yes; after-
+fifth=yes
+BOUNDARY: 4 allowed by both; 5 differs; 6 blocked by both
+QUESTION: is the fifth attempt denied or only the sixth?
+FILE: bridge-cases.js
+TRACE: US-12 -> AC-1 -> TC-01 (positive)
+TRACE: US-12 -> AC-2 -> TC-02 (negative)
+PENDING: AC-3 boundary case waits for Q-02..Q-04
+CASE-LINKS: valid
+FILE: home-check.js
+HOME-CHECK: 0 defects
+HOME-COVERAGE: 4/4
+HOME-OPEN-BLOCKERS: 0
+HOME-READY: yes
+FILE: fix-review.js
+FIX: broad statement rejected
+FIX: testable criteria accepted (3)
+FIX: answerable questions accepted (3)
+NEXT: confirm wording with the product owner and record the source
+ALL-CHECKS: OK
