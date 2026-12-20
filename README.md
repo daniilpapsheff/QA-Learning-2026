@@ -40,6 +40,7 @@
 - [x] M1-07(M1-09) Jira, TestRail и жизненный цикл бага в трекере
 - [x] M1-08(M1-10) Требования и user story: читать и задавать вопросы
 - [x] M1-09(M1-11) Acceptance criteria
+- [x] M1-10(M1-12) Risk-based testing и приоритизация проверок ◆
 - [x] M2-А-01 Переменные, области видимости, const и let
 - [x] М2-А-02 Примитивы, приведение типов, null и undefined
 - [x] М2-А-03 TypeScript: вывод, union, strict, tsconfig
