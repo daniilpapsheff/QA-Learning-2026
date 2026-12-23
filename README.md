@@ -42,6 +42,7 @@
 - [x] M1-09(M1-11) Acceptance criteria
 - [x] M1-10(M1-12) Risk-based testing и приоритизация проверок ◆
 - [x] M1-11(M1-13) Exploratory testing и session-based testing
+- [x] M1-12(M1-14) Метрики качества и отчётность
 - [x] M2-А-01 Переменные, области видимости, const и let
 - [x] М2-А-02 Примитивы, приведение типов, null и undefined
 - [x] М2-А-03 TypeScript: вывод, union, strict, tsconfig
