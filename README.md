@@ -46,6 +46,7 @@
 - [x] M2-А-01 Переменные, области видимости, const и let
 - [x] М2-А-02 Примитивы, приведение типов, null и undefined
 - [x] М2-А-03 TypeScript: вывод, union, strict, tsconfig
+- [x] М2-03 TypeScript: вывод, union, strict, tsconfig
 - [x] М2-А-04 Объекты и ссылки: shallow, deep, structuredClone
 - [x] М2-А-05 Функции, callback и this
 - [x] М2-А-06 Массивы: мутация, sort, slice, splice
