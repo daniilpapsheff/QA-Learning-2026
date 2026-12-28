@@ -50,6 +50,7 @@
 - [x] М2-А-04 Объекты и ссылки: shallow, deep, structuredClone
 - [x] М2-А-05 Функции, callback и this
 - [x] М2-А-06 Массивы: мутация, sort, slice, splice
+- [x] М2-А-06(2) Массивы: мутация, sort, slice, splice
 
 ## Автор
 
