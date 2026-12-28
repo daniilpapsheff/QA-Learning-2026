@@ -54,6 +54,13 @@ assert.equal(arr0.id, 1);
 // Часть В
 
 function removeFirst(users: User[]): User[] {
-  const delFirst = users.length <= 0 ? [] : users.slice(1, users.length);
-  return delFirst;
+  return users.slice(1);
 }
+
+assert.deepEqual(removeFirst(users), [
+  { id: 2, name: "Bob", age: 25 },
+  { id: 3, name: "Cid", age: 35 },
+  { id: 4, name: "Dan", age: 20 },
+]);
+assert.deepEqual(removeFirst([{ id: 1, name: "Ann", age: 30 }]), []);
+assert.deepEqual([], []);
