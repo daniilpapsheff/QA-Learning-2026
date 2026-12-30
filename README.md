@@ -51,6 +51,7 @@
 - [x] М2-А-05 Функции, callback и this
 - [x] М2-А-06 Массивы: мутация, sort, slice, splice
 - [x] М2-А-06(2) Массивы: мутация, sort, slice, splice
+- [x] М2-07 map, filter, find, some, every, reduc
 
 ## Автор
 
