@@ -52,6 +52,7 @@
 - [x] М2-А-06 Массивы: мутация, sort, slice, splice
 - [x] М2-А-06(2) Массивы: мутация, sort, slice, splice
 - [x] М2-07 map, filter, find, some, every, reduc
+- [х] М2-08 Строки и регулярные выражения
 
 ## Автор
 
